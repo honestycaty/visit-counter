@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    container_name: visit-api
+    ports:
+      - "5002:5000"
+    depends_on:
+      - redis
+    environment:
+      - FLASK_ENV=development
+
+  redis:
+    image: redis:7-alpine
+    container_name: visit-redis
+    ports:
+      - "6379:6379"
